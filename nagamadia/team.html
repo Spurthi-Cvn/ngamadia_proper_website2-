@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>N. Gamadia & Co. — Our Team</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #F5F5F0;
+      --white: #FFFFFF;
+      --black: #1A1A1A;
+      --dark-blue: #1a3a5f;
+      --gold: #C0A86E;
+      --light-gray: #EAEAEA;
+      --medium-gray: #888888;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--black);
+      background-color: var(--white);
+      line-height: 1.6;
+    }
+    
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    /* Topbar */
+    .topbar {
+      background-color: var(--black);
+      color: var(--cream);
+      padding: 8px 0;
+      font-size: 14px;
+    }
+    
+    .topbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .topbar-contact a {
+      color: var(--cream);
+      text-decoration: none;
+      margin-right: 20px;
+    }
+    
+    .topbar-contact a i {
+      margin-right: 5px;
+      color: var(--gold);
+    }
+    
+    .topbar-social a {
+      color: var(--cream);
+      text-decoration: none;
+      margin-left: 15px;
+      transition: color 0.3s;
+    }
+    
+    .topbar-social a:hover {
+      color: var(--gold);
+    }
+    
+    /* Header */
+    header {
+      background-color: var(--cream);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+    }
+    
+    .brand {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    
+    .brand-logo {
+      width: 50px;
+      height: 50px;
+      background-color: var(--black);
+      color: var(--cream);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      font-size: 20px;
+      margin-right: 12px;
+      border-radius: 4px;
+    }
+    
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: var(--black);
+      font-size: 20px;
+      line-height: 1.2;
+    }
+    
+    .brand-tagline {
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: var(--medium-gray);
+      text-transform: uppercase;
+    }
+    
+    .nav {
+      display: flex;
+      list-style: none;
+      align-items: center;
+    }
+    
+    .nav li {
+      position: relative;
+    }
+    
+    .nav a {
+      text-decoration: none;
+      color: var(--black);
+      padding: 10px 15px;
+      display: block;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+    
+    .nav a:hover {
+      color: var(--dark-blue);
+    }
+    
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+    
+    .nav-toggle span {
+      width: 25px;
+      height: 3px;
+      background-color: var(--black);
+      margin: 2px 0;
+      transition: all 0.3s;
+    }
+    
+    /* Dropdown Menu */
+    .has-dropdown {
+      position: relative;
+    }
+    
+    .has-dropdown:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    
+    .dropdown-menu {
+      position: absolute;
+      background-color: var(--white);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      border-radius: 4px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.3s;
+      z-index: 100;
+    }
+    
+    /* Services Dropdown */
+    .services-dropdown {
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      width: 800px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      padding: 25px;
+    }
+    
+    .services-dropdown .dropdown-col {
+      padding: 0 15px;
+    }
+    
+    .services-dropdown h4 {
+      font-size: 16px;
+      margin-bottom: 15px;
+      color: var(--dark-blue);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--light-gray);
+    }
+    
+    .services-dropdown ul {
+      list-style: none;
+    }
+    
+    .services-dropdown ul li {
+      margin-bottom: 10px;
+    }
+    
+    .services-dropdown a {
+      display: flex;
+      align-items: center;
+      padding: 8px 0;
+      color: var(--medium-gray);
+      font-size: 14px;
+      transition: all 0.3s;
+    }
+    
+    .services-dropdown a:hover {
+      color: var(--dark-blue);
+      transform: translateX(5px);
+    }
+    
+    .services-dropdown a i {
+      margin-right: 10px;
+      color: var(--dark-blue);
+    }
+    
+    /* Service Hero */
+    .service-hero {
+      background: linear-gradient(rgba(26, 58, 95, 0.9), rgba(26, 58, 95, 0.8)), url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+      background-size: cover;
+      background-position: center;
+      color: var(--white);
+      padding: 100px 0;
+      text-align: center;
+    }
+    
+    .service-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+    
+    .service-hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto;
+      opacity: 0.9;
+    }
+    
+    /* Page Header */
+    .page-header {
+      background: var(--cream);
+      padding: 30px 0;
+      text-align: center;
+    }
+    
+    .breadcrumb {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+    }
+    
+    .breadcrumb li {
+      margin: 0 10px;
+      font-size: 0.9rem;
+      color: var(--medium-gray);
+    }
+    
+    .breadcrumb li a {
+      color: var(--dark-blue);
+      text-decoration: none;
+    }
+    
+    .breadcrumb li:after {
+      content: "/";
+      margin-left: 10px;
+      color: var(--medium-gray);
+    }
+    
+    .breadcrumb li:last-child:after {
+      content: "";
+    }
+    
+    /* Team Section */
+    .team-section {
+      padding: 80px 0;
+    }
+    
+    .team-content {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 50px;
+    }
+    
+    .team-content p {
+      font-size: 1.1rem;
+      color: var(--black);
+      line-height: 1.8;
+    }
+    
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+    
+    .team-member {
+      background: var(--white);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s, box-shadow 0.3s;
+      
+      /* Animation defaults */
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    
+    .team-member.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: all 0.6s ease-out;
+    }
+    
+    .team-member:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* Fixed Image Sizing */
+    .team-img {
+      width: 100%;
+      height: 350px;
+      overflow: hidden;
+    }
+    
+    .team-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+    
+    .team-member:hover .team-img img {
+      transform: scale(1.05);
+    }
+    
+    .team-info {
+      padding: 25px;
+      text-align: center;
+    }
+    
+    .team-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: var(--dark-blue);
+    }
+    
+    .team-info p {
+      margin-bottom: 8px;
+      color: var(--black);
+    }
+    
+    .team-info p:first-of-type {
+      font-weight: 600;
+      color: var(--gold);
+    }
+    
+    .team-info p:last-of-type {
+      font-size: 14px;
+      color: var(--medium-gray);
+    }
+    
+    .team-social {
+      margin-top: 15px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+    
+    .team-social a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+      color: var(--dark-blue);
+    }
+    
+    .team-social a:hover {
+      background-color: var(--dark-blue);
+      color: var(--white);
+    }
+    
+    /* Footer */
+    .footer {
+      background-color: var(--black);
+      color: var(--cream);
+      padding: 60px 0 20px;
+    }
+    
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    
+    .footer-col h3 {
+      color: var(--white);
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+      position: relative;
+      padding-bottom: 10px;
+    }
+    
+    .footer-col h3::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 40px;
+      height: 2px;
+      background-color: var(--gold);
+    }
+    
+    .footer-col p {
+      color: var(--cream);
+      opacity: 0.8;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    
+    .footer-links {
+      list-style: none;
+    }
+    
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+    
+    .footer-links a {
+      color: var(--cream);
+      text-decoration: none;
+      transition: color 0.3s;
+      display: inline-flex;
+      align-items: center;
+      opacity: 0.8;
+    }
+    
+    .footer-links a:hover {
+      color: var(--gold);
+      opacity: 1;
+    }
+    
+    .footer-links a i {
+      margin-right: 8px;
+      font-size: 0.8rem;
+    }
+    
+    .footer-contact p {
+      margin-bottom: 15px;
+      display: flex;
+      align-items: flex-start;
+      color: var(--cream);
+      opacity: 0.8;
+    }
+    
+    .footer-contact i {
+      margin-right: 10px;
+      color: var(--gold);
+      margin-top: 4px;
+    }
+    
+    .footer-bottom {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.9rem;
+      color: var(--cream);
+      opacity: 0.7;
+    }
+    
+    /* Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background-color: var(--dark-blue);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+      z-index: 999;
+    }
+    
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .back-to-top:hover {
+      background-color: var(--black);
+    }
+    
+    /* Responsive Styles */
+    @media (max-width: 992px) {
+      .services-dropdown {
+        width: 600px;
+      }
+      
+      .service-hero h1 {
+        font-size: 2.5rem;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .nav-toggle {
+        display: flex;
+      }
+      
+      .nav {
+        position: fixed;
+        top: 0;
+        right: -300px;
+        width: 300px;
+        height: 100vh;
+        background-color: var(--white);
+        flex-direction: column;
+        padding: 80px 20px 30px;
+        transition: right 0.3s;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+      }
+      
+      .nav.active {
+        right: 0;
+      }
+      
+      .has-dropdown .dropdown-menu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        margin: 10px 0;
+        display: none;
+      }
+      
+      .has-dropdown.active .dropdown-menu {
+        display: block;
+      }
+      
+      .services-dropdown {
+        width: 100%;
+        grid-template-columns: 1fr;
+      }
+      
+      .service-hero h1 {
+        font-size: 2.2rem;
+      }
+      
+      .service-hero p {
+        font-size: 1rem;
+      }
+      
+      .topbar .container {
+        flex-direction: column;
+        gap: 10px;
+      }
+      
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .team-img {
+        height: 300px;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .service-hero {
+        padding: 80px 0;
+      }
+      
+      .team-section {
+        padding: 60px 0;
+      }
+      
+      .team-img {
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="container">
+      <div class="topbar-contact">
+        <a href="tel:+912012345678"><i class="fas fa-phone"></i> +91 20 1234 5678</a>
+        <a href="mailto:info@ngamadia.com"><i class="fas fa-envelope"></i> info@ngamadia.com</a>
+      </div>
+      <div class="topbar-social">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="brand">
+          <div class="brand-logo">NG</div>
+          <div class="brand-text">
+            <div class="brand-name">N. Gamadia & Co.</div>
+            <div class="brand-tagline">CHARTERED ACCOUNTANTS</div>
+          </div>
+        </a>
+        <button class="nav-toggle" id="navToggle">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav" id="nav">
+          <li><a href="index.html">Home</a></li>
+
+          <!-- About Dropdown -->
+          <li class="has-dropdown">
+            <a href="#" class="menu-item">About <i class="fas fa-caret-down"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="About.N.Gamadia & Co.html">About N.Gamadia & Co</a></li>
+              <li><a href="why-ngc.html">Why NGC</a></li>
+              <li><a href="management.html">Management</a></li>
+              <li><a href="team.html" class="active">Our Team</a></li>
+            </ul>
+          </li>
+
+          <!-- Services Dropdown -->
+          <li class="has-dropdown">
+            <a href="service.html">Services <i class="fas fa-caret-down"></i></a>
+            <div class="dropdown-menu services-dropdown">
+              <div class="dropdown-col">
+                <h4>Services</h4>
+                <ul>
+                  <li><a href="audit-assurance.html"><i class="fas fa-chart-pie"></i> Audit & Assurance</a></li>
+                  <li><a href="Taxation.html"><i class="fas fa-sync-alt"></i> Taxation</a></li>
+                  <li><a href="accounting-advisory.html"><i class="fas fa-calculator"></i> Accounting Advisory Services</a></li>
+                  <li><a href="finance-transaction.html"><i class="fas fa-hand-holding-usd"></i> Finance & Transaction Advisory Services</a></li>
+                </ul>
+              </div>
+              <div class="dropdown-col">
+                <h4>More Services</h4>
+                <ul>
+                  <li><a href="FEMA and RBI Regulations.html"><i class="fas fa-balance-scale"></i> FEMA & RBI Regulations</a></li>
+                  <li><a href="gst-services.html"><i class="fas fa-file-invoice-dollar"></i> GST Services</a></li>
+                  <li><a href="other _services.html"><i class="fas fa-cogs"></i> Other Services</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <li><a href="team.html" class="active">Team</a></li>
+          <li><a href="clients.html">Clients</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- Service Hero -->
+  <section class="service-hero">
+    <div class="container">
+      <h1>Our Team</h1>
+      <p>Meet our team of experienced professionals dedicated to delivering exceptional financial services.</p>
+    </div>
+  </section>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <ul class="breadcrumb">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="About.N.Gamadia & Co.html">About</a></li>
+        <li>Our Team</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="team-section">
+    <div class="container">
+      <div class="team-content">
+        <p>Our team comprises qualified Chartered Accountants, Company Secretaries, and financial experts with diverse industry experience. We invest in continuous learning to stay updated with the latest regulations and industry best practices.</p>
+      </div>
+
+      <div class="team-grid">
+        <div class="team-member">
+          <div class="team-img">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80" alt="N. Gamadia">
+          </div>
+          <div class="team-info">
+            <h3>N. Gamadia</h3>
+            <p>Principal Partner</p>
+            <p>FCA, DISA, MBA</p>
+            <div class="team-social">
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fas fa-envelope"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="team-member">
+          <div class="team-img">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" alt="S. Mehta">
+          </div>
+          <div class="team-info">
+            <h3>S. Mehta</h3>
+            <p>Senior Partner</p>
+            <p>FCA, LLB</p>
+            <div class="team-social">
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fas fa-envelope"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="team-member">
+          <div class="team-img">
+            <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=600&q=80" alt="R. Sharma">
+          </div>
+          <div class="team-info">
+            <h3>R. Sharma</h3>
+            <p>Tax Consultant</p>
+            <p>CA, MBA (Taxation)</p>
+            <div class="team-social">
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fas fa-envelope"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>About Us</h3>
+          <p>N. Gamadia & Co. is a leading firm of chartered accountants providing comprehensive financial and business advisory services.</p>
+        </div>
+        
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+            <li><a href="About.N.Gamadia & Co.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+            <li><a href="service.html"><i class="fas fa-chevron-right"></i> Services</a></li>
+            <li><a href="management.html"><i class="fas fa-chevron-right"></i> Management Team</a></li>
+            <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h3>Services</h3>
+          <ul class="footer-links">
+            <li><a href="audit-assurance.html"><i class="fas fa-chevron-right"></i> Audit & Assurance</a></li>
+            <li><a href="Taxation.html"><i class="fas fa-chevron-right"></i> Taxation</a></li>
+            <li><a href="accounting-advisory.html"><i class="fas fa-chevron-right"></i> Accounting Advisory</a></li>
+            <li><a href="FEMA and RBI Regulations.html"><i class="fas fa-chevron-right"></i> FEMA & RBI Regulations</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h3>Contact Info</h3>
+          <div class="footer-contact">
+            <p><i class="fas fa-map-marker-alt"></i> 410, "SHAIL", Opp. Navrangpura Telephone Exchange, Nr. Madhusudan House, Off. C. G. Road, Ahmedabad-380006</p>
+            <p><i class="fas fa-phone"></i> (079) 26442206 / 30615664</p>
+            <p><i class="fas fa-envelope"></i> info@ngamadia.com</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2023 N. Gamadia & Co. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <a href="#" class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></a>
+  
+  <script>
+    // Mobile Navigation Toggle
+    const navToggle = document.getElementById('navToggle');
+    const nav = document.getElementById('nav');
+    
+    navToggle.addEventListener('click', () => {
+      nav.classList.toggle('active');
+    });
+    
+    // Mobile dropdown toggle
+    const dropdownToggles = document.querySelectorAll('.has-dropdown > a');
+    dropdownToggles.forEach(toggle => {
+      toggle.addEventListener('click', function(e) {
+        if (window.innerWidth <= 768) {
+          e.preventDefault();
+          this.parentElement.classList.toggle('active');
+        }
+      });
+    });
+    
+    // Back to Top Button
+    const backToTop = document.getElementById('backToTop');
+    
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 300) {
+        backToTop.classList.add('visible');
+      } else {
+        backToTop.classList.remove('visible');
+      }
+    });
+    
+    backToTop.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    
+    // Close mobile menu when clicking on a link
+    const navLinks = document.querySelectorAll('.nav a:not(.has-dropdown > a)');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('active');
+      });
+    });
+
+    // Team member sequential animation
+    const teamMembers = document.querySelectorAll('.team-member');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, index * 250); // delay each card by 250ms
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    teamMembers.forEach(member => observer.observe(member));
+  </script>
+</body>
+</html>

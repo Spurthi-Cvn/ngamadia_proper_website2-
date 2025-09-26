@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>N. Gamadia & Co. — Chartered Accountants</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --dark-blue: #0a1a3a;
+      --gold: #c9a959;
+      --cream: #f5f3ef;
+      --white: #ffffff;
+      --black: #1a1a1a;
+      --medium-gray: #5a5a5a;
+      --light-gray: #e0e0e0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--cream); color: var(--black); line-height: 1.6; }
+
+    /* ===== Header ===== */
+    header { background-color: var(--white); box-shadow: 0 2px 15px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+    .container { max-width: 1200px; margin: auto; padding: 0 20px; }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; }
+    .brand { display: flex; align-items: center; text-decoration: none; }
+    .brand-logo { width: 50px; height: 50px; background-color: var(--dark-blue); color: var(--gold); display: flex; justify-content: center; align-items: center; font-weight: bold; font-size: 20px; margin-right: 12px; border-radius: 4px; }
+    .brand-name { font-family: 'Playfair Display', serif; font-weight: 700; color: var(--dark-blue); font-size: 20px; line-height: 1.2; }
+    .brand-tagline { font-size: 11px; letter-spacing: 1px; color: var(--medium-gray); text-transform: uppercase; }
+    .nav { display: flex; list-style: none; align-items: center; }
+    .nav li { position: relative; }
+    .nav a { text-decoration: none; color: var(--black); padding: 10px 15px; display: block; font-weight: 500; transition: all 0.3s; }
+    .nav a:hover { color: var(--dark-blue); }
+    .nav-toggle { display: none; flex-direction: column; background: transparent; border: none; cursor: pointer; }
+    .nav-toggle span { width: 25px; height: 3px; background-color: var(--black); margin: 2px 0; transition: all 0.3s; }
+    .has-dropdown { position: relative; }
+    .has-dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+    .dropdown-menu { position: absolute; background-color: var(--white); box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-radius: 4px; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s; z-index: 100; }
+    .services-dropdown { left: 50%; transform: translateX(-50%) translateY(10px); width: 800px; display: grid; grid-template-columns: repeat(2, 1fr); padding: 25px; }
+    .services-dropdown .dropdown-col { padding: 0 15px; }
+    .services-dropdown h4 { font-size: 16px; margin-bottom: 15px; color: var(--dark-blue); padding-bottom: 8px; border-bottom: 1px solid var(--light-gray); }
+    .services-dropdown ul { list-style: none; }
+    .services-dropdown ul li { margin-bottom: 10px; }
+    .services-dropdown a { display: flex; align-items: center; padding: 8px 0; color: var(--medium-gray); font-size: 14px; transition: all 0.3s; }
+    .services-dropdown a:hover { color: var(--dark-blue); transform: translateX(5px); }
+    .services-dropdown a i { margin-right: 10px; color: var(--dark-blue); }
+
+    /* ===== Hero Section ===== */
+    .hero-section { display: flex; align-items: center; justify-content: center; padding: 60px 10%; gap: 40px; min-height: 70vh; background: var(--cream); }
+    .circle-slider { position: relative; width: 250px; height: 250px; border-radius: 50%; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.15); flex-shrink: 0; }
+    .circle-slider img { position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s ease-in-out; }
+    .circle-slider img.active { opacity: 1; }
+    .hero-content { flex: 1; }
+    .hero-content h1 { font-size: 2.5rem; font-family: 'Playfair Display', serif; margin-bottom: 20px; color: var(--dark-blue); }
+    .hero-content p { font-size: 1rem; line-height: 1.6; margin-bottom: 15px; color: var(--black); }
+    .hero-content button { padding: 12px 28px; background: var(--dark-blue); color: var(--white); border: none; border-radius: 30px; font-size: 1rem; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+    .hero-content button:hover { background: var(--gold); color: var(--black); }
+
+    /* ===== Stats Section ===== */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 80px 10%; background: var(--dark-blue); color: var(--white); text-align: center; }
+    .stat { padding: 20px; }
+    .stat-number { font-size: 3.5rem; font-weight: 700; margin-bottom: 10px; color: var(--gold); }
+    .stat-label { font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ===== Services Section ===== */
+    .services { padding: 80px 10%; text-align: center; background: #fff; }
+    .services h2 { font-size: 2.5rem; color: var(--dark-blue); margin-bottom: 10px; }
+    .services .instruction { color: var(--black); margin-bottom: 40px; font-size: 1rem; font-weight: 500; letter-spacing: 0.5px; }
+    .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; }
+    .service-box { background: var(--cream); border-radius: 12px; box-shadow: 0 6px 16px rgba(0,0,0,0.1); overflow: hidden; cursor: pointer; transition: transform 0.3s, box-shadow 0.3s; }
+    .service-box img { width: 100%; height: 180px; object-fit: cover; }
+    .service-box h3 { padding: 15px; font-size: 1.2rem; color: var(--dark-blue); }
+    .service-box:hover { transform: translateY(-8px); box-shadow: 0 10px 24px rgba(0,0,0,0.15); }
+
+    /* ===== About Section ===== */
+    .about-section { padding: 80px 10%; background: var(--white); }
+    .about-section h2 { font-size: 2.5rem; color: var(--dark-blue); margin-bottom: 30px; text-align: center; }
+    .about-content { max-width: 800px; margin: 0 auto; }
+    .about-content p { font-size: 1.1rem; line-height: 1.7; margin-bottom: 20px; color: var(--black); }
+    .mission-vision { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 50px; }
+    .mission, .vision { background: var(--cream); padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    .mission h3, .vision h3 { font-size: 1.5rem; color: var(--dark-blue); margin-bottom: 15px; }
+    .mission p, .vision p { font-size: 1rem; line-height: 1.6; color: var(--black); }
+
+    /* ===== Modal ===== */
+    .modal { display: none; position: fixed; z-index: 2000; padding-top: 80px; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background: rgba(0,0,0,0.5); }
+    .modal-content { background: var(--white); margin: auto; padding: 30px; border-radius: 12px; width: 80%; max-width: 600px; text-align: left; box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+    .modal-content h2 { margin-bottom: 15px; color: var(--dark-blue); }
+    .modal-content p { line-height: 1.6; }
+    .close { float: right; font-size: 28px; cursor: pointer; color: var(--black); }
+    .close:hover { color: var(--gold); }
+
+    /* ===== Footer ===== */
+    footer { background: var(--dark-blue); color: var(--white); text-align: center; padding: 20px; margin-top: 40px; }
+
+    @media (max-width: 992px) {
+      .hero-section { flex-direction: column; text-align: center; gap: 30px; padding: 50px 20px; }
+      .circle-slider { width: 200px; height: 200px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .mission-vision { grid-template-columns: 1fr; }
+    }
+    
+    @media (max-width: 576px) {
+      .stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="brand">
+          <div class="brand-logo">NG</div>
+          <div class="brand-text">
+            <div class="brand-name">N. Gamadia & Co.</div>
+            <div class="brand-tagline">CHARTERED ACCOUNTANTS</div>
+          </div>
+        </a>
+        <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+        <ul class="nav" id="nav">
+          <li><a href="index.html">Home</a></li>
+          <li class="has-dropdown">
+            <a href="#" class="menu-item">About <i class="fas fa-caret-down"></i></a>
+            <ul class="dropdown-menu">
+              <li><a href="About.N.Gamadia & Co.html">About N.Gamadia & Co</a></li>
+              <li><a href="why-ngc.html">Why NGC</a></li>
+              <li><a href="management.html">Management</a></li>
+              <li><a href="team.html">Our Team</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="service.html" class="active">Services <i class="fas fa-caret-down"></i></a>
+            <div class="dropdown-menu services-dropdown">
+              <div class="dropdown-col">
+                <h4>Services</h4>
+                <ul>
+                  <li><a href="audit-assurance.html"><i class="fas fa-chart-pie"></i> Audit & Assurance</a></li>
+                  <li><a href="Taxation.html"><i class="fas fa-sync-alt"></i> Taxation</a></li>
+                  <li><a href="accounting-advisory.html"><i class="fas fa-calculator"></i> Accounting Advisory Services</a></li>
+                  <li><a href="finance-transaction.html"><i class="fas fa-hand-holding-usd"></i> Finance & Transaction Advisory Services</a></li>
+                </ul>
+              </div>
+              <div class="dropdown-col">
+                <h4>More Services</h4>
+                <ul>
+                  <li><a href="FEMA and RBI Regulations.html"><i class="fas fa-balance-scale"></i> FEMA & RBI Regulations</a></li>
+                  <li><a href="gst-services.html"><i class="fas fa-file-invoice-dollar"></i> GST Services</a></li>
+                  <li><a href="other _services.html"><i class="fas fa-cogs"></i> Other Services</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="clients.html">Clients</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="circle-slider">
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80" class="active" alt="Audit Team">
+      <img src="https://images.unsplash.com/photo-1611582580736-4797aa89db9f?auto=format&fit=crop&w=600&q=80" alt="Tax Consultation">
+      <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=600&q=80" alt="Financial Advisory">
+      <img src="https://images.unsplash.com/photo-1605106702873-9c780e2b9a2f?auto=format&fit=crop&w=600&q=80" alt="Compliance Services">
+    </div>
+    <div class="hero-content">
+      <h1>Welcome to N. Gamadia & Co.</h1>
+      <p>We are a team of Chartered Accountants delivering excellence in <b>Audit, Taxation, Advisory, and Compliance</b>. For over 50 years, our firm has guided businesses, startups, and corporates with transparent and ethical financial solutions.</p>
+      <p>With a strong legacy and a client-first approach, we ensure compliance, minimize risks, and unlock growth opportunities for every client we serve.</p>
+      <button onclick="document.querySelector('.services').scrollIntoView({behavior:'smooth'})">Discover Our Services</button>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats">
+    <div class="stat">
+      <div class="stat-number" data-count="25">0</div>
+      <div class="stat-label">Years of Excellence</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number" data-count="240">0</div>
+      <div class="stat-label">Clients Served</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number" data-count="714">0</div>
+      <div class="stat-label">Projects Completed</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number" data-count="15">0</div>
+      <div class="stat-label">Expert Team Members</div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services">
+    <h2>Our Services</h2>
+    <p class="instruction">Click on any service to learn more</p>
+    <div class="service-grid">
+      <div class="service-box" onclick="openService('audit')">
+        <img src="https://images.unsplash.com/photo-1523289333742-be1143f6b766?auto=format&fit=crop&w=500&q=80" alt="Audit & Assurance">
+        <h3>Audit & Assurance</h3>
+      </div>
+      <div class="service-box" onclick="openService('tax')">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.q6AwgU9P7OOWAqg4Zjyp8gHaC9?pid=Api" alt="Taxation">
+        <h3>Taxation</h3>
+      </div>
+      <div class="service-box" onclick="openService('advisory')">
+        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=500&q=80" alt="Advisory">
+        <h3>Advisory</h3>
+      </div>
+      <div class="service-box" onclick="openService('compliance')">
+        <img src="https://tse4.mm.bing.net/th/id/OIP.PmVA-qJEQymilAWtq2gzCQHaHa?pid=Api" alt="Compliance">
+        <h3>Compliance</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about-section">
+    <h2>About N. Gamadia & Co.</h2>
+    <div class="about-content">
+      <p>Established in 1995, N. Gamadia & Co. has been providing exceptional financial and business advisory services to clients across various industries. Our team of experienced chartered accountants brings expertise and dedication to every client engagement.</p>
+      <p>We believe in building long-term relationships with our clients by understanding their unique needs and providing tailored solutions that drive growth and success.</p>
+      <p>With a commitment to excellence, integrity, and innovation, we have grown to become one of the most trusted financial consulting firms in the region.</p>
+      
+      <div class="mission-vision">
+        <div class="mission">
+          <h3>Our Mission</h3>
+          <p>To provide exceptional financial services that empower businesses to achieve their goals through strategic guidance, technical expertise, and personalized attention.</p>
+        </div>
+        <div class="vision">
+          <h3>Our Vision</h3>
+          <p>To be the premier financial advisory firm recognized for excellence, integrity, and transformative impact on our clients' success.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Service Modal -->
+  <div id="serviceModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 id="serviceTitle"></h2>
+      <p id="serviceDesc"></p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 N. Gamadia & Co. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Circle Slider
+    const circleSlides = document.querySelectorAll(".circle-slider img");
+    let circleIndex = 0;
+    setInterval(() => {
+      circleSlides[circleIndex].classList.remove("active");
+      circleIndex = (circleIndex + 1) % circleSlides.length;
+      circleSlides[circleIndex].classList.add("active");
+    }, 3000);
+
+    // Stats Counter
+    const counters = document.querySelectorAll('.stat-number');
+    const speed = 200;
+    const animateCounters = () => {
+      counters.forEach(counter => {
+        const updateCount = () => {
+          const target = +counter.getAttribute('data-count');
+          const count = +counter.innerText;
+          const inc = target / speed;
+          if (count < target) {
+            counter.innerText = Math.ceil(count + inc);
+            setTimeout(updateCount, 30);
+          } else { counter.innerText = target; }
+        };
+        updateCount();
+      });
+    };
+    window.addEventListener('scroll', () => {
+      const statsSection = document.querySelector('.stats');
+      const rect = statsSection.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom >= 0) animateCounters();
+    }, { once: true });
+
+    // Services Modal
+    const serviceDetails = {
+      audit: { title: "Audit & Assurance", desc: "Our audit services ensure financial transparency, compliance, and trust. We deliver statutory, internal, and special audits tailored to your needs." },
+      tax: { title: "Taxation", desc: "We provide expert tax planning, filing, and advisory services. Our team ensures full compliance while optimizing tax benefits." },
+      advisory: { title: "Advisory", desc: "Our advisory team supports business strategy, financial management, and investment decisions with clear, practical insights." },
+      compliance: { title: "Compliance", desc: "We help businesses stay compliant with corporate, regulatory, and legal requirements, minimizing risk and ensuring smooth operations." }
+    };
+    function openService(key) {
+      document.getElementById("serviceTitle").innerText = serviceDetails[key].title;
+      document.getElementById("serviceDesc").innerText = serviceDetails[key].desc;
+      document.getElementById("serviceModal").style.display = "block";
+    }
+    function closeModal() { document.getElementById("serviceModal").style.display = "none"; }
+    window.onclick = function(event) {
+      const modal = document.getElementById("serviceModal");
+      if (event.target == modal) modal.style.display = "none";
+    };
+  </script>
+</body>
+</html>
